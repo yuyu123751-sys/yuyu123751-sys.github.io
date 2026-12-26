@@ -1,3 +1,799 @@
-h1{
-    color: rgb(85, 241, 241);
+@charset "UTF-8";
+
+/* ==================================================
+   個人網站樣式規範
+   1. 字型載入  2. 規範變數  3. 基礎設定
+   4. 標題      5. 內文      6. 版面
+   7. 導覽列    8. 第一個 section(hero)
+   9. 第二個 section(about)
+   10. 第三個 section(works)  11. 聯絡方式與頁尾  12. 手機版
+   ================================================== */
+
+
+/* ---------- 1. 字型載入 ----------
+   Noto Serif TC:中文標題
+   Huninn:jf open 粉圓在 Google Fonts 上的名稱
+   Bell MT:沒有網頁版,使用訪客電腦內建的字型 */
+@import url("https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Serif+TC:wght@400;600;700&display=swap");
+
+
+/* ---------- 2. 規範變數(要改樣式,先改這裡) ---------- */
+:root {
+  /* 顏色 */
+  --color-bg: rgb(252, 252, 251);
+  --color-text: rgb(0, 0, 0);
+
+  /* 字型
+     瀏覽器會逐字由左到右找字型:
+     標題的英文數字用 Bell MT,Bell MT 沒有的中文字用 Noto Serif TC。
+     Baskerville、Georgia 是訪客沒有 Bell MT 時的替代字型。 */
+  --font-heading: "Bell MT", Baskerville, Georgia, "Noto Serif TC", serif;
+  --font-body: "jf-openhuninn-2.1", "Huninn", "Microsoft JhengHei", "PingFang TC", sans-serif;
+
+  /* 字級 */
+  --size-h1: 2.75rem;
+  --size-h2: 1.875rem;
+  --size-h3: 1.375rem;
+  --size-body: 1.0625rem;
+  --size-small: 0.875rem;
+
+  /* 間距 */
+  --space-s: 0.5rem;
+  --space-m: 1rem;
+  --space-l: 2rem;
+  --space-xl: 5rem;
+
+  /* 內容最大寬度 */
+  --content-width: 45rem;
+}
+
+
+/* ---------- 3. 基礎設定 ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--size-body);
+  line-height: 1.8;
+  overflow-wrap: break-word;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+
+/* ---------- 4. 標題 ---------- */
+h1,
+h2,
+h3 {
+  margin: 0 0 var(--space-m);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+h1 { font-size: var(--size-h1); }
+h2 { font-size: var(--size-h2); }
+h3 { font-size: var(--size-h3); font-weight: 600; }
+
+
+/* ---------- 5. 內文 ---------- */
+p,
+ul,
+ol {
+  margin: 0 0 var(--space-m);
+}
+
+ul,
+ol {
+  padding-left: 1.5em;
+}
+
+small {
+  font-size: var(--size-small);
+}
+
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 4px;
+}
+
+
+/* ---------- 6. 版面 ---------- */
+/* 一般內容區塊用 .container 置中;hero 是滿版,不用加 */
+.container {
+  width: 100%;
+  max-width: calc(var(--content-width) + var(--space-l) * 2);
+  margin: 0 auto;
+  padding: var(--space-l);
+}
+
+section {
+  margin-bottom: var(--space-xl);
+}
+
+
+/* ---------- 7. 導覽列 ----------
+   設計稿寬 2284,--u 代表「設計稿上的 1 單位」,
+   畫面變寬變窄時,各區塊會等比例縮放。 */
+.site-header,
+.hero,
+.about,
+.works,
+.contact,
+.site-footer {
+  --u: calc(100vw / 2284);
+}
+
+.site-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: calc(var(--u) * 110);
+  min-height: 3.5rem;
+  padding: calc(var(--u) * 8) calc(var(--u) * 50) 0;
+  border-bottom: 1px solid var(--color-text);
+  font-size: max(1rem, calc(var(--u) * 33));
+  line-height: 1;
+}
+
+.site-nav a {
+  padding: 0.5em 0;
+  text-decoration: none;
+}
+
+.site-nav a:hover {
+  text-decoration: underline;
+}
+
+
+/* ---------- 8. 首頁第一個 section(hero) ---------- */
+.hero {
+  position: relative;
+  height: calc(var(--u) * 1514);
+  margin-bottom: 0;
+  overflow: hidden;
+}
+
+/* 灰色點點軌跡 */
+.hero-trail {
+  position: absolute;
+  top: calc(var(--u) * -110);
+  left: 0;
+  width: 100%;
+}
+
+/* logo.png 四周有留白,這裡只露出字的部分 */
+.hero-logo {
+  position: absolute;
+  top: calc(var(--u) * 100);
+  left: 50%;
+  width: calc(var(--u) * 424);
+  aspect-ratio: 1112 / 285;
+  margin: 0;
+  overflow: hidden;
+  transform: translateX(-50%);
+  /* 讓 logo.png 的底色融入網頁背景 */
+  filter: brightness(1.03);
+  mix-blend-mode: multiply;
+}
+
+.hero-logo img {
+  width: 137.32%;
+  max-width: none;
+  transform: translate(-9.3%, -25.1%);
+}
+
+.hero-subtitle,
+.hero-tags {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  line-height: 1;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.hero-subtitle {
+  top: calc(var(--u) * 243);
+  font-size: calc(var(--u) * 27);
+  letter-spacing: 0.05em;
+  word-spacing: 0.3em;
+}
+
+.hero-tags {
+  top: calc(var(--u) * 1387);
+  font-size: calc(var(--u) * 33);
+  letter-spacing: 0.04em;
+}
+
+.hero-photo {
+  position: absolute;
+  top: calc(var(--u) * 358);
+  left: 50%;
+  width: calc(var(--u) * 716);
+  margin: 0;
+  transform: translateX(-50%);
+}
+
+/* 照片疊在一起,只顯示目前這張和下一張 */
+.hero-photo {
+  z-index: 1;
+  aspect-ratio: 716 / 954;
+}
+
+.hero-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  visibility: hidden;
+}
+
+.hero-photo .is-next {
+  z-index: 1;
+  visibility: visible;
+}
+
+.hero-photo .is-current {
+  z-index: 2;
+  visibility: visible;
+}
+
+/* 右上角捲起的紙角(撕開的動作寫在 peel.js)
+   --lift 是紙角被拉起的程度,0 是平常、1 是完全拉開 */
+.hero-curl {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 12px rgb(0, 0, 0, calc(var(--lift, 0) * 0.35)));
+}
+
+.hero-curl .shade {
+  opacity: var(--lift, 0);
+}
+
+/* 可以點(或按住拖曳)的範圍 */
+.hero-peel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 4;
+  width: 34%;
+  height: 21%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.hero-peel:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 4px;
+}
+
+.hero-curl .paper {
+  fill: var(--color-bg);
+}
+
+.hero-slogan {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.hero-slogan > span {
+  position: absolute;
+}
+
+.hero-slogan .first {
+  top: calc(var(--u) * 692);
+  left: calc(var(--u) * 289);
+  font-size: calc(var(--u) * 105);
+  letter-spacing: 0.2em;
+}
+
+.hero-slogan .second {
+  top: calc(var(--u) * 978);
+  left: calc(var(--u) * 1614);
+  font-size: calc(var(--u) * 74);
+  letter-spacing: 0.195em;
+}
+
+/* 句尾標點往前靠 */
+.hero-slogan .mark {
+  margin-left: -0.24em;
+}
+
+
+/* ---------- 9. 第二個 section(about) ----------
+   背景是自動輪播的照片(換張的時間寫在 slides.js) */
+.about {
+  position: relative;
+  height: calc(var(--u) * 1624);
+  margin-bottom: 0;
+  background-color: var(--color-bg);
+  isolation: isolate;
+}
+
+.about-slides {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.about-slides img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 43%;
+  opacity: 0;
+}
+
+.about-slides .is-shown {
+  opacity: 1;
+}
+
+/* 新的照片疊在舊的上面慢慢浮現 */
+.about-slides .is-entering {
+  z-index: 1;
+  opacity: 1;
+  transition: opacity 1.8s ease;
+}
+
+/* 蓋在所有照片上的底色,由上到下:
+   1. 68% 的底色色塊
+   2. 64% 的底色色塊(蓋上它,照片就等於 36% 透明度) */
+.about-slides::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background-image:
+    linear-gradient(rgb(252, 252, 251, 0.68), rgb(252, 252, 251, 0.68)),
+    linear-gradient(rgb(252, 252, 251, 0.64), rgb(252, 252, 251, 0.64));
+}
+
+/* logo2.png 四周有留白,這裡只露出字的部分 */
+.about-logo {
+  position: absolute;
+  top: calc(var(--u) * 885);
+  left: calc(var(--u) * 1281);
+  width: calc(var(--u) * 868);
+  aspect-ratio: 2280 / 239;
+  margin: 0;
+  overflow: hidden;
+  /* 讓 logo2.png 的底色融入背景 */
+  filter: brightness(1.08);
+  mix-blend-mode: multiply;
+}
+
+.about-logo img {
+  width: 115.53%;
+  max-width: none;
+  transform: translate(-4.48%, -27.9%);
+}
+
+.about-photo {
+  position: absolute;
+  top: calc(var(--u) * 1078);
+  left: calc(var(--u) * 1655);
+  width: calc(var(--u) * 465);
+}
+
+.about-info {
+  position: absolute;
+  top: calc(var(--u) * 1282);
+  left: calc(var(--u) * 1281);
+  margin: 0;
+  font-size: calc(var(--u) * 27);
+  line-height: calc(var(--u) * 45);
+  letter-spacing: 0.024em;
+  white-space: nowrap;
+}
+
+.about-info dt {
+  font-size: calc(var(--u) * 31);
+  letter-spacing: 0.03em;
+}
+
+.about-info dd {
+  margin: 0;
+}
+
+.about-info dd + dt {
+  margin-top: calc(var(--u) * 41);
+}
+
+
+/* ---------- 10. 第三個 section(works) ---------- */
+.works {
+  position: relative;
+  height: calc(var(--u) * 1130);
+  margin-bottom: 0;
+}
+
+/* 灰色點點軌跡,會往下延伸到聯絡方式後面 */
+.works-trail {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+
+.works-photo {
+  position: absolute;
+  margin: 0;
+}
+
+.works-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: bottom;
+}
+
+/* 滑鼠碰到作品時:照片反白,中間出現作品類型(手機是點一下) */
+.works-photo figcaption {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: calc(var(--u) * 26);
+  background-color: rgb(233, 235, 235, 0.88);
+  font-size: max(1.125rem, calc(var(--u) * 42));
+  line-height: 1;
+  letter-spacing: 0.145em;
+  text-indent: 0.145em;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.works-photo:hover figcaption,
+.works-photo:focus-visible figcaption {
+  opacity: 1;
+}
+
+.works-photo:focus {
+  outline: none;
+}
+
+.works-photo:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 4px;
+}
+
+.works-cat {
+  top: 0;
+  left: calc(var(--u) * 109);
+  width: calc(var(--u) * 543);
+  height: calc(var(--u) * 747);
+}
+
+.works-cake {
+  top: 0;
+  left: calc(var(--u) * 1382);
+  width: calc(var(--u) * 830);
+  height: calc(var(--u) * 370);
+}
+
+.works-book {
+  top: calc(var(--u) * 498);
+  left: calc(var(--u) * 809);
+  width: calc(var(--u) * 804);
+}
+
+
+/* ---------- 11. 聯絡方式與頁尾 ---------- */
+.contact {
+  position: relative;
+  height: calc(var(--u) * 228);
+  margin-bottom: 0;
+  border-bottom: 1px solid var(--color-text);
+}
+
+.contact-title {
+  position: absolute;
+  top: calc(var(--u) * 14);
+  left: calc(var(--u) * 50);
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: max(1rem, calc(var(--u) * 36));
+  font-weight: 400;
+  line-height: 1;
+}
+
+.contact-list {
+  position: absolute;
+  top: calc(var(--u) * 80);
+  left: calc(var(--u) * 50);
+  margin: 0;
+  padding: 0;
+  font-size: max(0.875rem, calc(var(--u) * 29.5));
+  line-height: calc(var(--u) * 49);
+  list-style: none;
+}
+
+.contact-list span {
+  margin-right: 1em;
+}
+
+.contact a {
+  text-decoration: none;
+}
+
+.contact a:hover {
+  text-decoration: underline;
+}
+
+.back-to-top {
+  position: absolute;
+  top: calc(var(--u) * 133);
+  right: calc(var(--u) * 60);
+  font-size: max(0.875rem, calc(var(--u) * 33));
+  line-height: 1;
+}
+
+.back-to-top svg {
+  width: 0.42em;
+  height: 0.92em;
+  margin-left: 0.55em;
+  vertical-align: -0.1em;
+}
+
+.site-footer {
+  position: relative;
+  height: calc(var(--u) * 265);
+}
+
+.site-footer p {
+  position: absolute;
+  left: calc(var(--u) * 50);
+  margin: 0;
+  line-height: 1;
+}
+
+.site-footer .name {
+  top: calc(var(--u) * 75);
+  font-size: calc(var(--u) * 45);
+}
+
+.site-footer .copyright {
+  top: calc(var(--u) * 146);
+  font-size: max(0.75rem, calc(var(--u) * 28.5));
+}
+
+
+/* ---------- 12. 手機版 ---------- */
+@media (max-width: 40rem) {
+  :root {
+    --size-h1: 2.125rem;
+    --size-h2: 1.5rem;
+    --size-h3: 1.25rem;
+    --size-body: 1rem;
+    --space-l: 1.25rem;
+    --space-xl: 3.5rem;
+  }
+}
+
+/* 平板直式與手機:hero 改成由上往下排 */
+@media (max-width: 48rem) {
+  .site-nav {
+    padding: 0 1.25rem;
+  }
+
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: auto;
+    padding: 3rem 1.25rem 3.5rem;
+  }
+
+  .hero-logo,
+  .hero-photo,
+  .hero-subtitle,
+  .hero-tags,
+  .hero-slogan > .first,
+  .hero-slogan > .second {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+  }
+
+  .hero-logo {
+    width: 12rem;
+  }
+
+  .hero-subtitle {
+    margin-top: 1rem;
+    font-size: 0.8125rem;
+  }
+
+  .hero-photo {
+    width: min(62vw, 24rem);
+    margin: 2.5rem 0 1.75rem;
+  }
+
+  .hero-slogan {
+    display: contents;
+  }
+
+  .hero-slogan .first {
+    align-self: flex-start;
+    margin-top: 2.5rem;
+    font-size: 2.5rem;
+  }
+
+  .hero-slogan .second {
+    align-self: flex-end;
+    font-size: 1.75rem;
+  }
+
+  .hero-photo { order: 1; }
+  .hero-slogan .second { order: 2; }
+  .hero-tags { order: 3; }
+
+  .hero-tags {
+    margin-top: 3rem;
+    font-size: 0.8125rem;
+  }
+
+  .hero-trail {
+    top: 9rem;
+    left: 50%;
+    width: 60rem;
+    max-width: none;
+    transform: translateX(-50%);
+  }
+}
+
+/* 平板與手機:about 改成由上往下排,上方留白露出背景照片 */
+@media (max-width: 64rem) {
+  .about {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2rem;
+    height: auto;
+    padding: 70vw 1.25rem 3.5rem;
+  }
+
+  .about-slides img {
+    object-position: 20% center;
+  }
+
+  .about-logo,
+  .about-photo,
+  .about-info {
+    position: static;
+  }
+
+  .about-logo {
+    width: min(100%, 26rem);
+  }
+
+  .about-photo {
+    width: min(100%, 18rem);
+  }
+
+  .about-info {
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  .about-info dt {
+    font-size: 1.125rem;
+  }
+
+  .about-info dd + dt {
+    margin-top: 1.25rem;
+  }
+}
+
+/* 平板直式與手機:作品交錯往下排,聯絡方式改成一般排列 */
+@media (max-width: 48rem) {
+  .works {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    height: auto;
+    padding: 0 1.25rem 3.5rem;
+    overflow: hidden;
+  }
+
+  .works-trail {
+    left: 50%;
+    width: 60rem;
+    max-width: none;
+    transform: translateX(-50%);
+  }
+
+  .works-photo {
+    position: relative;
+    top: auto;
+    left: auto;
+    height: auto;
+  }
+
+  .works-cat { width: 72%; }
+  .works-cake { width: 88%; align-self: flex-end; }
+  .works-book { width: 88%; }
+
+  .contact,
+  .site-footer {
+    height: auto;
+    padding: 0 1.25rem 2rem;
+  }
+
+  .contact-title,
+  .contact-list,
+  .back-to-top,
+  .site-footer p {
+    position: static;
+  }
+
+  .contact-title {
+    margin-bottom: 1rem;
+    font-size: 1.25rem;
+  }
+
+  .contact-list {
+    margin-bottom: 1.5rem;
+    font-size: 1rem;
+    line-height: 2.25;
+  }
+
+  .back-to-top {
+    display: block;
+    padding: 0.75rem 0;
+    font-size: 1rem;
+    text-align: right;
+  }
+
+  .site-footer {
+    padding-top: 2rem;
+  }
+
+  .site-footer .name {
+    margin-bottom: 0.75rem;
+    font-size: 1.5rem;
+  }
 }
